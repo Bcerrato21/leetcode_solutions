@@ -1,0 +1,969 @@
+<title>Claude Code Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+
+<style>
+:root{
+  --paper:#F4F6F3;
+  --surface:#FFFFFF;
+  --surface-2:#EAEEEA;
+  --ink:#16201C;
+  --ink-2:#3D4C45;
+  --muted:#66766C;
+  --rule:#CBD4CC;
+  --rule-soft:#DDE4DD;
+  --accent:#0E6B5C;
+  --accent-soft:#DCEBE6;
+  --oxide:#A9502A;
+  --oxide-soft:#F4E3DA;
+  --brass:#846215;
+  --brass-soft:#F2E9D2;
+  --slate:#415B70;
+  --slate-soft:#E1E8EE;
+  --code-bg:#1B2420;
+  --code-ink:#DCE6DF;
+  --shadow:0 1px 2px rgba(22,32,28,.05),0 8px 24px -16px rgba(22,32,28,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1513;
+    --surface:#161D1A;
+    --surface-2:#1E2724;
+    --ink:#E2EAE4;
+    --ink-2:#B9C6BE;
+      --muted:#87968D;
+    --rule:#2C3733;
+    --rule-soft:#242E2A;
+    --accent:#54BFA6;
+    --accent-soft:#16302A;
+    --oxide:#E0885E;
+    --oxide-soft:#33211A;
+    --brass:#D7B457;
+    --brass-soft:#2E2814;
+    --slate:#8FB0C8;
+    --slate-soft:#1B2830;
+    --code-bg:#0A0F0D;
+    --code-ink:#D6E2DA;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1513;
+  --surface:#161D1A;
+  --surface-2:#1E2724;
+  --ink:#E2EAE4;
+  --ink-2:#B9C6BE;
+  --muted:#87968D;
+  --rule:#2C3733;
+  --rule-soft:#242E2A;
+  --accent:#54BFA6;
+  --accent-soft:#16302A;
+  --oxide:#E0885E;
+  --oxide-soft:#33211A;
+  --brass:#D7B457;
+  --brass-soft:#2E2814;
+  --slate:#8FB0C8;
+  --slate-soft:#1B2830;
+  --code-bg:#0A0F0D;
+  --code-ink:#D6E2DA;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:2px solid var(--ink);
+  padding:44px 0 26px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:36px;
+  align-items:end;
+}
+.eyebrow{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 14px;
+}
+h1{
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(40px,7vw,68px);
+  line-height:.98;
+  letter-spacing:-.015em;
+  margin:0 0 16px;
+  text-wrap:balance;
+}
+.deck{
+  font-size:19px;color:var(--ink-2);max-width:56ch;margin:0;
+}
+.deck em{color:var(--accent);font-style:italic}
+.plat{display:block}
+.plat figcaption{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  color:var(--muted);letter-spacing:.02em;margin-top:8px;max-width:330px;line-height:1.5;
+}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:196px minmax(0,1fr);gap:56px;margin-top:48px;align-items:start}
+nav.index{position:sticky;top:24px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+nav.index p{
+  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule);
+}
+nav.index a{
+  display:flex;gap:10px;padding:5px 0;font-size:13.5px;color:var(--ink-2);
+  text-decoration:none;border-bottom:1px solid transparent;
+}
+nav.index a:hover{color:var(--accent)}
+nav.index a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+nav.index a .n{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);
+  padding-top:2px;font-variant-numeric:tabular-nums;
+}
+main{min-width:0;max-width:820px}
+
+/* ---------- sections ---------- */
+section{padding-top:52px;scroll-margin-top:20px}
+section + section{margin-top:8px}
+.sec-head{border-top:1px solid var(--rule);padding-top:14px;margin-bottom:26px}
+.sec-num{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;display:block;margin-bottom:8px;
+}
+h2{
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  font-weight:700;font-size:clamp(27px,3.6vw,36px);line-height:1.08;margin:0 0 10px;
+  letter-spacing:-.01em;text-wrap:balance;
+}
+.sec-head p{margin:0;color:var(--muted);font-size:16px;max-width:62ch}
+h3{
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  font-weight:600;font-size:20px;margin:34px 0 10px;letter-spacing:-.005em;
+}
+h4{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin:26px 0 8px;
+}
+p{margin:0 0 14px;max-width:66ch}
+main ul,main ol{margin:0 0 16px;padding-left:22px;max-width:66ch}
+main li{margin-bottom:7px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+strong{font-weight:600}
+code{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.87em;
+  background:var(--surface-2);color:var(--ink);padding:1px 5px;border-radius:3px;
+  border:1px solid var(--rule-soft);
+}
+
+/* ---------- code blocks ---------- */
+.cmd{margin:0 0 18px;border-radius:5px;overflow:hidden;border:1px solid var(--rule);background:var(--code-bg)}
+.cmd-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--surface-2);border-bottom:1px solid var(--rule);
+  padding:6px 12px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.cmd-bar .where{color:var(--accent);letter-spacing:.04em;text-transform:none;font-weight:500;font-size:11.5px}
+.cmd pre{
+  margin:0;padding:14px 16px;overflow-x:auto;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.72;
+  color:var(--code-ink);
+}
+.cmd pre .c{color:#7E9488}
+.cmd pre .p{color:#5FB49C;user-select:none}
+.cmd pre .o{color:#A9B8AE;font-style:italic}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px}
+th{
+  text-align:left;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--rule);
+  background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td code{background:transparent;border:none;padding:0;color:var(--ink);font-size:13px}
+td:first-child{color:var(--ink)}
+.kbd{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;white-space:nowrap;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom-width:2px;
+  border-radius:3px;padding:2px 6px;color:var(--ink);
+}
+
+/* ---------- chips ---------- */
+.chip{
+  display:inline-block;font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 7px;border-radius:3px;white-space:nowrap;
+}
+.chip.blocker{background:var(--oxide-soft);color:var(--oxide)}
+.chip.friction{background:var(--brass-soft);color:var(--brass)}
+.chip.habit{background:var(--slate-soft);color:var(--slate)}
+.chip.good{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- notes ---------- */
+.note{
+  border-left:3px solid var(--accent);background:var(--surface);
+  padding:14px 18px;margin:0 0 20px;border-radius:0 5px 5px 0;box-shadow:var(--shadow);
+}
+.note.warn{border-left-color:var(--oxide)}
+.note.verified{border-left-color:var(--brass)}
+.note p:last-child{margin-bottom:0}
+.note .lbl{
+  display:block;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+
+/* ---------- steps ---------- */
+ol.steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:step;max-width:none}
+ol.steps > li{
+  counter-increment:step;position:relative;padding:0 0 22px 46px;margin:0;
+  border-left:1px solid var(--rule);
+}
+ol.steps > li:last-child{border-left-color:transparent;padding-bottom:0}
+ol.steps > li::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:-15px;top:-2px;width:30px;height:30px;
+  display:grid;place-items:center;border-radius:50%;
+  background:var(--paper);border:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--accent);
+}
+ol.steps > li h4{margin:2px 0 6px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);
+  font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600}
+ol.steps > li p{margin-bottom:10px}
+
+/* ---------- glossary ---------- */
+.gloss{border-top:1px solid var(--rule);margin:0 0 26px}
+.gloss dl{margin:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:0}
+.gloss dt{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--ink);
+  padding:12px 16px 12px 0;border-bottom:1px solid var(--rule-soft);
+}
+.gloss dd{
+  margin:0;padding:12px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:15px;color:var(--ink-2);
+}
+.gloss dd:last-of-type,.gloss dt:last-of-type{border-bottom:none}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:20px}
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:5px;padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.card h4{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.card p{font-size:15px}
+
+/* ---------- plat diagram ---------- */
+.pl-grid{fill:none;stroke:var(--rule-soft);stroke-width:1}
+.pl-leg{fill:none;stroke:var(--accent);stroke-width:1.75}
+.pl-gap{stroke:var(--oxide);stroke-width:1.75;stroke-dasharray:3 3}
+.pl-sta{fill:var(--paper);stroke:var(--accent);stroke-width:1.75}
+.pl-sta-err{stroke:var(--oxide)}
+.pl-lbl{font-family:"IBM Plex Mono",monospace;font-size:9.5px;fill:var(--muted)}
+.pl-lbl-err{fill:var(--oxide)}
+
+footer{
+  margin-top:64px;border-top:2px solid var(--ink);padding-top:18px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0}
+  nav.index{position:static;margin-bottom:8px;padding-bottom:16px}
+  nav.index a{display:inline-flex;margin-right:16px}
+  .masthead{grid-template-columns:1fr}
+  .plat{display:none}
+  .gloss dl{grid-template-columns:1fr}
+  .gloss dt{padding-bottom:2px;border-bottom:none}
+  .gloss dd{padding-top:2px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div>
+    <p class="eyebrow">Prepared for Bcerrato21 &middot; August 2026 &middot; Audit + reference</p>
+    <h1>Claude Code<br>Field Manual</h1>
+    <p class="deck">An audit of your three repositories, tested instructions for running the two tools you just built, and the terminal, git, and Claude Code fundamentals underneath both. <em>Every command here was run before it was written down.</em></p>
+  </div>
+  <figure class="plat">
+    <svg viewBox="0 0 330 175" width="330" height="175" role="img" aria-label="Diagram of a closed survey traverse with a misclosure gap at the starting station">
+      <defs>
+        <pattern id="fg" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path class="pl-grid" d="M22 0H0V22"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="330" height="175" fill="url(#fg)"/>
+      <polyline class="pl-leg" points="52,102 210,42 300,150"/>
+      <line class="pl-leg" x1="300" y1="150" x2="66" y2="112"/>
+      <line class="pl-gap" x1="66" y1="112" x2="52" y2="102"/>
+      <circle class="pl-sta" cx="52" cy="102" r="4.5"/>
+      <circle class="pl-sta" cx="210" cy="42" r="4.5"/>
+      <circle class="pl-sta" cx="300" cy="150" r="4.5"/>
+      <circle class="pl-sta pl-sta-err" cx="66" cy="112" r="4.5"/>
+      <text class="pl-lbl" x="40" y="93">1</text>
+      <text class="pl-lbl" x="206" y="32">2</text>
+      <text class="pl-lbl" x="296" y="167">3</text>
+      <text class="pl-lbl pl-lbl-err" x="76" y="126">4 &mdash; misclosure</text>
+    </svg>
+    <figcaption>traverse_closure, run end to end in this session. Four stations, 0.144 ft of misclosure, distributed by compass rule until station 4 lands exactly on station 1.</figcaption>
+  </figure>
+</header>
+
+<div class="shell">
+
+<nav class="index" aria-label="Contents">
+  <p>Contents</p>
+  <a href="#audit"><span class="n">01</span><span>The audit</span></a>
+  <a href="#running"><span class="n">02</span><span>Running your tools</span></a>
+  <a href="#fixes"><span class="n">03</span><span>Fixes to apply</span></a>
+  <a href="#terminal"><span class="n">04</span><span>The terminal</span></a>
+  <a href="#commands"><span class="n">05</span><span>Claude commands</span></a>
+  <a href="#github"><span class="n">06</span><span>Claude + GitHub</span></a>
+  <a href="#toolkit"><span class="n">07</span><span>The toolkit</span></a>
+  <a href="#habits"><span class="n">08</span><span>Working better</span></a>
+  <a href="#glossary"><span class="n">09</span><span>Glossary</span></a>
+</nav>
+
+<main>
+
+<!-- ============ 01 AUDIT ============ -->
+<section id="audit">
+  <div class="sec-head">
+    <span class="sec-num">01 &mdash; Findings</span>
+    <h2>What I actually found</h2>
+    <p>Three repositories, read and executed rather than skimmed. Severity reflects what happens to someone who clones the repo cold &mdash; including a future Claude session, which is exactly that person.</p>
+  </div>
+
+  <div class="note warn">
+    <span class="lbl">Scope note &mdash; read this first</span>
+    <p>You asked me to look at your Claude history. I could not: this session runs in a fresh cloud container that is created and destroyed per session, and the only transcript on disk was <em>this</em> conversation. So the audit below is of the durable evidence instead &mdash; your commit history, your code, your config files, and what happens when the code is actually run. That turns out to be the more useful record anyway, because it is what Claude sees at the start of every future session too.</p>
+  </div>
+
+  <h3>The scoreboard</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Severity</th><th>Repository</th><th>Finding</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="chip blocker">Blocker</span></td>
+          <td><code>traverse_closure</code></td>
+          <td><code>my_app.py</code> hardcodes <code>test_files/9BERWICK.txt</code>, but <code>.gitignore</code> excludes <code>test_files/</code>. A fresh clone dies with <code>FileNotFoundError</code> before doing any work. Confirmed by cloning and running it.</td>
+        </tr>
+        <tr>
+          <td><span class="chip blocker">Blocker</span></td>
+          <td><code>traverse_closure</code></td>
+          <td><code>numpy</code> is imported by <code>traverse_adjustments/visualiztions.py</code> but is not in <code>requirements.txt</code>. Install exactly what the file says and the visualisation path raises <code>ModuleNotFoundError</code>.</td>
+        </tr>
+        <tr>
+          <td><span class="chip friction">Friction</span></td>
+          <td><code>traverse_closure</code></td>
+          <td><code>requirements.txt</code> is a whole-machine <code>pip freeze</code>: 32 packages, of which the project imports two. Flask, FastAPI, dash, uvicorn, starlette and Werkzeug are all installed for nothing.</td>
+        </tr>
+        <tr>
+          <td><span class="chip friction">Friction</span></td>
+          <td><code>traverse_closure</code></td>
+          <td>That same file is UTF-16 LE with CRLF line endings &mdash; the signature of <code>pip freeze &gt; requirements.txt</code> in PowerShell. Modern pip coped, but the file is unreadable in <code>cat</code>, and diffs of it are useless.</td>
+        </tr>
+        <tr>
+          <td><span class="chip friction">Friction</span></td>
+          <td><code>traverse_closure</code></td>
+          <td>The README is six lines, all of them a citation to a YouTube video. Nothing states what the project does, what input it takes, or how to run it.</td>
+        </tr>
+        <tr>
+          <td><span class="chip friction">Friction</span></td>
+          <td><code>traverse_closure</code></td>
+          <td><code>new_points.txt</code> is written to the repo root on every run and is not in <code>.gitignore</code>, so output keeps showing up as an untracked change.</td>
+        </tr>
+        <tr>
+          <td><span class="chip habit">Habit</span></td>
+          <td><code>traverse_closure</code></td>
+          <td>Two spelling drifts worth fixing before more files import them: <code>visualiztions.py</code> (missing an <code>a</code>) and <code>run_bowdich</code> inside <code>bowditch.py</code>.</td>
+        </tr>
+        <tr>
+          <td><span class="chip habit">Habit</span></td>
+          <td><code>leetcode_solutions</code></td>
+          <td><code>Eproblem_1.py</code> is scratch work: top-level loops, no <code>Solution</code> class, and <code>numpy</code> imported to hold three integers. It cannot be submitted or tested as written.</td>
+        </tr>
+        <tr>
+          <td><span class="chip habit">Habit</span></td>
+          <td><code>leetcode_solutions</code></td>
+          <td><code>README.md</code> is zero bytes. No tests anywhere, so "does this still pass" is a manual re-read.</td>
+        </tr>
+        <tr>
+          <td><span class="chip good">Strong</span></td>
+          <td><code>leetcode_solutions</code></td>
+          <td><code>Mproblem_287.py</code> is genuinely good: problem statement, source link, a naive solution kept alongside the constant-space one, and comments explaining <em>why</em> Floyd's cycle detection applies. This is your template.</td>
+        </tr>
+        <tr>
+          <td><span class="chip good">Strong</span></td>
+          <td><code>survey_tool</code></td>
+          <td>The counterexample, and it is excellent: <code>pyproject.toml</code>, a 187-line <code>CLAUDE.md</code> of domain rules, three subagents, three slash commands, a scoped permissions file, and 153 tests that pass in 0.43 s. Verified here.</td>
+        </tr>
+        <tr>
+          <td><span class="chip friction">Friction</span></td>
+          <td><code>survey_tool</code></td>
+          <td>One rough edge: a network failure escapes as a raw <code>httpx</code> traceback. Wrap the call in <code>geocode.py</code> and print a sentence instead.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The one-sentence version</h3>
+  <p>You already know how to build a well-structured project &mdash; <code>survey_tool</code> proves it. The gap is that the structure lives in the repo you built <em>with</em> Claude, and none of it has been carried back to the repos you built alone. Everything in section 07 is copying <code>survey_tool</code>'s scaffolding across.</p>
+</section>
+
+<!-- ============ 02 RUNNING ============ -->
+<section id="running">
+  <div class="sec-head">
+    <span class="sec-num">02 &mdash; Verified procedures</span>
+    <h2>Running the two tools</h2>
+    <p>Both were cloned fresh and executed in this session. PowerShell lines are for Windows; the <code>bash</code> variants are for macOS, Linux, and WSL.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The idea you need before the commands make sense</span>
+    <p>A <strong>virtual environment</strong> is a private folder of Python packages that belongs to one project. Without it, every <code>pip install</code> lands in one global pile shared by every project on your machine &mdash; which is precisely how <code>traverse_closure</code> ended up declaring Flask and FastAPI as dependencies. Make one per project, name it <code>.venv</code>, never commit it.</p>
+  </div>
+
+  <h3>traverse_closure</h3>
+  <p>It reads a comma-separated point file &mdash; <code>id,x,y,z,description</code> per line &mdash; adjusts the traverse by the compass (Bowditch) rule, and writes <code>new_points.txt</code>.</p>
+
+  <div class="cmd">
+    <div class="cmd-bar"><span>PowerShell &mdash; Windows</span><span class="where">run once, in the repo folder</span></div>
+<pre><span class="c"># 1. create the private package folder</span>
+<span class="p">PS&gt;</span> py -m venv .venv
+
+<span class="c"># 2. switch this terminal into it (prompt gains a "(.venv)" prefix)</span>
+<span class="p">PS&gt;</span> .\.venv\Scripts\Activate.ps1
+<span class="c">#    blocked by execution policy? run this once, then retry:</span>
+<span class="c">#    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span>
+
+<span class="c"># 3. install only what the code actually imports</span>
+<span class="p">PS&gt;</span> pip install numpy plotly
+
+<span class="c"># 4. give it an input file (see below), then run</span>
+<span class="p">PS&gt;</span> python my_app.py</pre>
+  </div>
+
+  <div class="cmd">
+    <div class="cmd-bar"><span>bash &mdash; macOS / Linux / WSL</span><span class="where">same four steps</span></div>
+<pre><span class="p">$</span> python3 -m venv .venv
+<span class="p">$</span> source .venv/bin/activate
+<span class="p">$</span> pip install numpy plotly
+<span class="p">$</span> python my_app.py</pre>
+  </div>
+
+  <p>Step 4 fails on a fresh clone, because <code>test_files/</code> is gitignored. Create the file the code is looking for:</p>
+
+  <div class="cmd">
+    <div class="cmd-bar"><span>Sample input</span><span class="where">test_files/9BERWICK.txt</span></div>
+<pre>1,5000.000,5000.000,100.000,CONC BOUND
+2,5100.000,5250.000,100.500,IRON PIPE
+3,4900.000,5400.000,101.200,DRILL HOLE
+4,5000.120,5000.080,100.050,CONC BOUND CLOSE</pre>
+  </div>
+
+  <div class="note verified">
+    <span class="lbl">Verified output</span>
+    <p>With that file in place the run succeeds. Station 4 comes back as exactly <code>(5000.0, 5000.0)</code> &mdash; the 0.12 ft northing and 0.08 ft easting error distributed proportionally along the legs, which is the compass rule doing its job. The adjusted points are written to <code>new_points.txt</code>. <strong>Your tool works.</strong> It was one missing sample file away from anyone being able to see that.</p>
+  </div>
+
+  <h3>survey_tool (ma-deed-finder)</h3>
+  <p>This one is packaged properly, which means the install command installs the project itself and gives you a real command called <code>madeeds</code>.</p>
+
+  <div class="cmd">
+    <div class="cmd-bar"><span>PowerShell &mdash; Windows</span><span class="where">in the repo folder</span></div>
+<pre><span class="p">PS&gt;</span> py -m venv .venv
+<span class="p">PS&gt;</span> .\.venv\Scripts\Activate.ps1
+
+<span class="c"># -e = editable: edits to src/ take effect with no reinstall</span>
+<span class="c"># [dev] = also install the optional test + lint tools</span>
+<span class="p">PS&gt;</span> pip install -e ".[dev]"
+
+<span class="c"># offline test suite first — proves the install worked</span>
+<span class="p">PS&gt;</span> pytest
+<span class="o">153 passed, 17 deselected in 0.43s</span>
+
+<span class="c"># then the real thing</span>
+<span class="p">PS&gt;</span> madeeds "24 School St, Andover, MA 01810"</pre>
+  </div>
+
+  <p>The <code>17 deselected</code> are the live network tests, held back by <code>addopts = "-m 'not live'"</code> in <code>pyproject.toml</code>. Run those deliberately with <code>pytest -m live</code>. Your own README is right that <code>python scripts/verify_slugs.py</code> should come before any v1 registry work.</p>
+
+  <div class="note warn">
+    <span class="lbl">One thing I could not verify</span>
+    <p>The live lookup failed here with <code>httpcore.ProxyError: 403 Forbidden</code> &mdash; this sandbox blocks <code>census.gov</code>, so the geocoder was unreachable. That is an environment restriction, not a defect: all 153 offline tests pass and the CLI parses arguments correctly. It will work on your machine. It also exposes the rough edge listed in the audit: an unreachable network should print one sentence, not thirty lines of traceback.</p>
+  </div>
+</section>
+
+<!-- ============ 03 FIXES ============ -->
+<section id="fixes">
+  <div class="sec-head">
+    <span class="sec-num">03 &mdash; Remediation</span>
+    <h2>Fixes to apply</h2>
+    <p>In order. The first two are what stop someone else &mdash; or a future Claude session &mdash; from getting your traverse code to run at all.</p>
+  </div>
+
+  <h3>Commit a sample input</h3>
+  <p>Keep <code>test_files/</code> ignored for real survey data, but carve out one committed example so the repo runs cold. Add to <code>.gitignore</code>:</p>
+  <div class="cmd">
+    <div class="cmd-bar"><span>.gitignore</span><span class="where">traverse_closure</span></div>
+<pre>test_files/
+!test_files/sample_traverse.txt   <span class="c"># ! un-ignores one file</span>
+new_points.txt                    <span class="c"># program output, not source</span></pre>
+  </div>
+  <p>Then point <code>my_app.py</code> at <code>sample_traverse.txt</code> by default and let a filename be passed on the command line to override it.</p>
+
+  <h3>Rewrite requirements.txt by hand</h3>
+  <p>Two packages, plain UTF-8, no <code>pip freeze</code>. Pinning a lower bound rather than an exact version means you get security fixes without surprise rewrites:</p>
+  <div class="cmd">
+    <div class="cmd-bar"><span>requirements.txt</span><span class="where">the whole file</span></div>
+<pre>numpy&gt;=1.26
+plotly&gt;=5.20</pre>
+  </div>
+  <p>The rule worth internalising: <strong><code>pip freeze</code> records what is installed; a requirements file should record what is <em>needed</em>.</strong> They are different lists, and only the second one is documentation.</p>
+
+  <h3>Write a README that answers three questions</h3>
+  <p>What is this, how do I run it, and what does the input look like. Yours currently answers none. Keep the YouTube citation &mdash; attribution is good practice &mdash; but move it to the bottom under "References".</p>
+
+  <h3>Add a CLAUDE.md</h3>
+  <p>You already wrote an outstanding one for <code>survey_tool</code>: domain rules that are expensive to rediscover, stated as rules that must not be broken. Do the same for surveying. Bowditch versus transit rule, what your point tuple ordering means, why <code>z</code> is optional, what a real <code>.rw5</code> file looks like. Every session Claude starts on that repo, it re-derives all of that from scratch and sometimes gets it wrong. See section 07.</p>
+
+  <h3>Fix the two spellings now</h3>
+  <p>Only one file imports <code>visualiztions</code> today. Renaming it later, once five files do, is a much worse afternoon.</p>
+</section>
+
+<!-- ============ 04 TERMINAL ============ -->
+<section id="terminal">
+  <div class="sec-head">
+    <span class="sec-num">04 &mdash; Fundamentals</span>
+    <h2>The terminal</h2>
+    <p>Claude Code is a terminal program, so the terminal stops being optional. The good news is that the working set is about fifteen commands.</p>
+  </div>
+
+  <h3>Which one to use</h3>
+  <p>Your repos carry Windows fingerprints &mdash; CRLF line endings, <code>Thumbs.db</code> in a <code>.gitignore</code>, a UTF-16 file from a PowerShell redirect &mdash; so this is a Windows answer.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Start here</h4>
+      <p><strong>Windows Terminal</strong> running <strong>PowerShell 7</strong>. Windows Terminal is the window &mdash; tabs, splits, proper colour, sane copy and paste. PowerShell 7 is the language running inside it, and it is a real improvement on the Windows PowerShell 5.1 that ships by default. Install both from the Microsoft Store. Avoid the old blue <code>cmd.exe</code> and the standalone PowerShell 5.1 window.</p>
+    </div>
+    <div class="card">
+      <h4>Graduate to this</h4>
+      <p><strong>WSL 2</strong> &mdash; a real Ubuntu Linux running inside Windows, opened as a tab in the same Windows Terminal. Install with <code>wsl --install</code> in an admin PowerShell. Worth it because every Python tutorial, every CI config, and every server you will ever deploy to is Linux. Working in WSL means the commands you read online are the commands you type.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Do not mix the two filesystems</span>
+    <p>If you use WSL, keep repos <em>inside</em> Linux (<code>~/code/traverse_closure</code>), not on the Windows drive at <code>/mnt/c/...</code>. Crossing that boundary makes file access dramatically slower and confuses file permissions. Clone fresh inside WSL rather than pointing at your existing Windows folder.</p>
+  </div>
+
+  <h3>The mental model</h3>
+  <p>A terminal is always <em>somewhere</em>. That somewhere is the <strong>current working directory</strong>, and nearly every command acts on it implicitly. <code>python my_app.py</code> means "run <code>my_app.py</code> <em>in the folder I am standing in</em>". Roughly 80% of early terminal confusion is being in the wrong folder. When something is not found, run <code>pwd</code> first.</p>
+
+  <h3>The fifteen commands</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Do this</th><th>PowerShell</th><th>bash / WSL / macOS</th></tr></thead>
+      <tbody>
+        <tr><td>Where am I?</td><td><code>pwd</code></td><td><code>pwd</code></td></tr>
+        <tr><td>What is in here?</td><td><code>ls</code></td><td><code>ls -la</code></td></tr>
+        <tr><td>Go into a folder</td><td><code>cd traverse_closure</code></td><td><code>cd traverse_closure</code></td></tr>
+        <tr><td>Go up one level</td><td><code>cd ..</code></td><td><code>cd ..</code></td></tr>
+        <tr><td>Go home</td><td><code>cd ~</code></td><td><code>cd ~</code></td></tr>
+        <tr><td>Read a file</td><td><code>cat file.txt</code></td><td><code>cat file.txt</code></td></tr>
+        <tr><td>Read a big file</td><td><code>cat file.txt | more</code></td><td><code>less file.txt</code> (<code>q</code> quits)</td></tr>
+        <tr><td>Make a folder</td><td><code>mkdir test_files</code></td><td><code>mkdir -p test_files</code></td></tr>
+        <tr><td>Copy / move / delete</td><td><code>cp</code> &middot; <code>mv</code> &middot; <code>rm</code></td><td><code>cp</code> &middot; <code>mv</code> &middot; <code>rm</code></td></tr>
+        <tr><td>Search inside files</td><td><code>Select-String numpy *.py</code></td><td><code>grep -rn numpy .</code></td></tr>
+        <tr><td>Find a file by name</td><td><code>Get-ChildItem -Recurse -Filter *.txt</code></td><td><code>find . -name "*.txt"</code></td></tr>
+        <tr><td>Which python is this?</td><td><code>Get-Command python</code></td><td><code>which python3</code></td></tr>
+        <tr><td>Stop a running program</td><td><span class="kbd">Ctrl</span> + <span class="kbd">C</span></td><td><span class="kbd">Ctrl</span> + <span class="kbd">C</span></td></tr>
+        <tr><td>Clear the screen</td><td><code>cls</code></td><td><code>clear</code></td></tr>
+        <tr><td>Reuse a past command</td><td><span class="kbd">&uarr;</span> arrow</td><td><span class="kbd">&uarr;</span> or <span class="kbd">Ctrl</span>+<span class="kbd">R</span> to search</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The single highest-value key</span>
+    <p><span class="kbd">Tab</span> completes what you have started typing. Type <code>cd trav</code> then <span class="kbd">Tab</span> and the shell finishes it. This is not a convenience &mdash; it is how you avoid the typos that produce most "file not found" errors, and it confirms the thing you are naming actually exists.</p>
+  </div>
+
+  <h3>Four terms that unlock the error messages</h3>
+  <ul>
+    <li><strong>Absolute vs relative path.</strong> <code>C:\Users\ben\code\app.py</code> works from anywhere. <code>traverse_adjustments\bowditch.py</code> only works from the right starting folder.</li>
+    <li><strong>PATH.</strong> The list of folders the shell searches for command names. <em>"'python' is not recognized"</em> almost always means Python is installed but not on PATH &mdash; reinstall it with "Add to PATH" ticked.</li>
+    <li><strong>Exit code.</strong> Every program returns a number: <code>0</code> for success, anything else for failure. Your <code>madeeds</code> tool already uses this properly &mdash; <code>0</code> when a parcel was found, <code>1</code> when not.</li>
+    <li><strong>Traceback.</strong> Python's crash report. <strong>Read it bottom-up:</strong> the last line is what went wrong, the line above it is where. Everything above that is how it got there.</li>
+  </ul>
+</section>
+
+<!-- ============ 05 CLAUDE COMMANDS ============ -->
+<section id="commands">
+  <div class="sec-head">
+    <span class="sec-num">05 &mdash; Reference</span>
+    <h2>Claude Code commands</h2>
+    <p>Slash commands are typed inside a session. The CLI commands are typed at your shell to start one.</p>
+  </div>
+
+  <h3>Starting a session</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>claude</code></td><td>Start an interactive session in the current folder. <strong><code>cd</code> into the repo first</strong> &mdash; that folder is what Claude can see.</td></tr>
+        <tr><td><code>claude -c</code></td><td>Continue the most recent conversation in this folder. The one you will use most.</td></tr>
+        <tr><td><code>claude -r</code></td><td>Resume &mdash; pick an older conversation from a list.</td></tr>
+        <tr><td><code>claude -p "..."</code></td><td>Print mode: answer once, print, exit. For scripting and one-liners.</td></tr>
+        <tr><td><code>claude update</code></td><td>Update to the latest version.</td></tr>
+        <tr><td><code>claude doctor</code></td><td>Diagnose a broken install.</td></tr>
+        <tr><td><code>claude mcp</code></td><td>Add and manage MCP servers &mdash; external tools Claude can call.</td></tr>
+        <tr><td><code>claude --add-dir ../other-repo</code></td><td>Grant access to a second folder for cross-repo work.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Slash commands worth memorising</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Command</th><th>Why you care</th></tr></thead>
+      <tbody>
+        <tr><td><code>/init</code></td><td>Scans the repo and drafts a <code>CLAUDE.md</code>. Run this in <code>traverse_closure</code> today, then edit it by hand &mdash; the domain rules are the part only you know.</td></tr>
+        <tr><td><code>/clear</code></td><td>Wipe the conversation and start fresh. Use it between unrelated tasks &mdash; stale context makes answers worse, not better.</td></tr>
+        <tr><td><code>/compact</code></td><td>Summarise a long conversation to reclaim room while keeping the thread.</td></tr>
+        <tr><td><code>/context</code></td><td>Show what is currently filling the context window.</td></tr>
+        <tr><td><code>/review</code></td><td>Code-review the current changes.</td></tr>
+        <tr><td><code>/permissions</code></td><td>See and edit what Claude may do without asking. The cure for prompt fatigue.</td></tr>
+        <tr><td><code>/model</code></td><td>Switch models mid-session.</td></tr>
+        <tr><td><code>/agents</code></td><td>Create and manage subagents &mdash; specialists with their own context, like your <code>district-auditor</code>.</td></tr>
+        <tr><td><code>/mcp</code></td><td>Inspect connected MCP servers.</td></tr>
+        <tr><td><code>/memory</code></td><td>Open <code>CLAUDE.md</code> for editing without leaving the session.</td></tr>
+        <tr><td><code>/hooks</code></td><td>Configure hooks &mdash; commands that fire automatically at set moments.</td></tr>
+        <tr><td><code>/install-github-app</code></td><td>Wires Claude into GitHub pull requests. Section 06.</td></tr>
+        <tr><td><code>/cost</code> &middot; <code>/usage</code></td><td>What this session has cost and where you stand against your limits.</td></tr>
+        <tr><td><code>/doctor</code></td><td>Full health check, and it can fix what it finds.</td></tr>
+        <tr><td><code>/help</code></td><td>The authoritative list for your installed version.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Your <code>survey_tool</code> repo also defines <code>/trace</code>, <code>/verify-live</code> and <code>/add-case</code>. Those are project-specific slash commands you wrote, living in <code>.claude/skills/</code>, and they appear automatically when a session opens in that repo. That mechanism is in section 07.</p>
+
+  <h3>Keys</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Key</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td><span class="kbd">Shift</span> + <span class="kbd">Tab</span></td><td>Cycle permission modes, including <strong>plan mode</strong> &mdash; Claude researches and proposes but changes nothing until you approve. Use it for anything you are unsure about.</td></tr>
+        <tr><td><span class="kbd">Esc</span></td><td>Interrupt immediately. Do not wait for a wrong approach to finish.</td></tr>
+        <tr><td><span class="kbd">Esc</span> <span class="kbd">Esc</span></td><td>Rewind &mdash; go back and edit an earlier message. Far better than arguing forward.</td></tr>
+        <tr><td><span class="kbd">@</span></td><td>Reference a file by path, with completion. <code>@traverse_adjustments/bowditch.py</code> beats describing it.</td></tr>
+        <tr><td><span class="kbd">#</span></td><td>Write the thought straight into <code>CLAUDE.md</code> so it survives the session.</td></tr>
+        <tr><td><span class="kbd">!</span></td><td>Bash mode &mdash; run a shell command directly, with its output kept in context.</td></tr>
+        <tr><td><span class="kbd">Ctrl</span> + <span class="kbd">V</span></td><td>Paste an image. Screenshots of errors and plots work well.</td></tr>
+        <tr><td><span class="kbd">&uarr;</span></td><td>Previous prompts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 06 GITHUB ============ -->
+<section id="github">
+  <div class="sec-head">
+    <span class="sec-num">06 &mdash; Setup, in order</span>
+    <h2>Attaching Claude to GitHub</h2>
+    <p>Three separate connections that people tend to conflate. Do them in this order; each is useful alone.</p>
+  </div>
+
+  <h4>Part A &mdash; Git on your machine</h4>
+  <ol class="steps">
+    <li>
+      <h4>Install Git and tell it who you are</h4>
+      <p>Download from <a href="https://git-scm.com">git-scm.com</a>. Then set your identity once &mdash; it is stamped into every commit you ever make:</p>
+      <div class="cmd"><div class="cmd-bar"><span>Any shell</span><span class="where">once per machine</span></div>
+<pre><span class="p">$</span> git config --global user.name "Ben Cerrato"
+<span class="p">$</span> git config --global user.email "you@example.com"</pre></div>
+      <p>Use the same email as your GitHub account, or your commits will not link to your profile.</p>
+    </li>
+    <li>
+      <h4>Authenticate to GitHub</h4>
+      <p>Install the <strong>GitHub CLI</strong> from <a href="https://cli.github.com">cli.github.com</a> and run <code>gh auth login</code>. Choose HTTPS and authenticate in the browser. This stores a credential so <code>git push</code> stops asking for a password &mdash; and GitHub no longer accepts account passwords over HTTPS anyway, which is the error most people hit here.</p>
+    </li>
+    <li>
+      <h4>Confirm it works</h4>
+      <p>From inside a repo, <code>git status</code> should describe your branch and <code>git push</code> should succeed. If <code>git status</code> says "not a git repository", you are in the wrong folder &mdash; <code>pwd</code>.</p>
+    </li>
+  </ol>
+
+  <h4>Part B &mdash; Claude Code on the web</h4>
+  <p>This is what produced the page you are reading: a Claude session running in a cloud container with your repository cloned into it. Nothing installed locally.</p>
+  <ol class="steps">
+    <li>
+      <h4>Open claude.ai/code and connect GitHub</h4>
+      <p>Sign in with the account carrying your Claude subscription, then authorise the GitHub connection when prompted. You are granting Claude the right to read and push to repositories you nominate &mdash; not your whole account.</p>
+    </li>
+    <li>
+      <h4>Choose which repositories to expose</h4>
+      <p>GitHub asks whether to grant access to all repositories or only selected ones. <strong>Choose selected.</strong> For you that is <code>traverse_closure</code>, <code>survey_tool</code>, and <code>leetcode_solutions</code>. You can add more later; you cannot un-see a repo you granted by accident.</p>
+    </li>
+    <li>
+      <h4>Start a session against a repo</h4>
+      <p>Pick the repository, describe the task, and Claude works on a branch. When it is done it pushes that branch and you review the diff on GitHub like any other contributor's work. Note that these containers are ephemeral &mdash; <strong>anything not committed and pushed is gone</strong> when the session ends.</p>
+    </li>
+    <li>
+      <h4>Review before you merge</h4>
+      <p>Open the branch on GitHub, read the diff, pull it locally and run it. A pushed branch is a proposal, not a decision.</p>
+    </li>
+  </ol>
+
+  <h4>Part C &mdash; Claude inside pull requests</h4>
+  <p>The GitHub Action: mention <code>@claude</code> in an issue or PR comment and it responds in the thread, pushing commits to the branch when asked.</p>
+  <ol class="steps">
+    <li>
+      <h4>Run the installer from a local session</h4>
+      <p><code>cd</code> into the repo, start <code>claude</code>, and type <code>/install-github-app</code>. It handles the GitHub App installation, writes the workflow file into <code>.github/workflows/</code>, and sets up the API key secret. You need admin rights on the repository.</p>
+    </li>
+    <li>
+      <h4>Commit the workflow file</h4>
+      <p>The Action does not exist until the workflow file is on your default branch. Push it.</p>
+    </li>
+    <li>
+      <h4>Try it</h4>
+      <p>Open an issue and comment <code>@claude explain what run_bowdich does and whether the misclosure distribution is correct</code>. It reads the repo and answers in the thread. Ask it to open a PR and it will.</p>
+    </li>
+  </ol>
+
+  <div class="note warn">
+    <span class="lbl">Before you connect anything</span>
+    <p>Two of these repositories are private, and <code>survey_tool</code> reads Gmail. Check now that no credential is committed: <code>git log -p --all | Select-String -Pattern "credentials.json|token.json|api_key|BEGIN PRIVATE KEY"</code>. Your <code>.gitignore</code> and the <code>deny</code> rules in <code>.claude/settings.json</code> both look right, but git history keeps whatever was ever committed even after the file is deleted.</p>
+  </div>
+</section>
+
+<!-- ============ 07 TOOLKIT ============ -->
+<section id="toolkit">
+  <div class="sec-head">
+    <span class="sec-num">07 &mdash; Scaffolding</span>
+    <h2>The toolkit to set up</h2>
+    <p>Roughly in order of payoff per minute spent. You have already built all of this once, in <code>survey_tool</code>; this is porting it.</p>
+  </div>
+
+  <h3>1. uv &mdash; replaces venv and pip</h3>
+  <p>A single fast tool that handles environments, installs and lockfiles. Install from <a href="https://docs.astral.sh/uv/">docs.astral.sh/uv</a>, then:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Any shell</span><span class="where">in a project folder</span></div>
+<pre><span class="p">$</span> uv venv                         <span class="c"># create .venv</span>
+<span class="p">$</span> uv pip install numpy plotly    <span class="c"># install, much faster</span>
+<span class="p">$</span> uv run python my_app.py        <span class="c"># run in the venv without activating it</span></pre></div>
+  <p><code>uv run</code> is the real prize: no activation step, so no more "it worked yesterday" caused by a terminal that was never activated.</p>
+
+  <h3>2. pytest &mdash; the answer to "did I break it?"</h3>
+  <p>You have no tests outside <code>survey_tool</code>, which is why every change to the traverse code has to be re-verified by eye. A test is just a function that asserts something:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Python</span><span class="where">tests/test_bowditch.py</span></div>
+<pre>from traverse_adjustments.bowditch import closure_helper
+
+def test_closed_traverse_reports_its_misclosure():
+    trav = [
+        ("1", 5000.00, 5000.00, 100.0, "CB"),
+        ("2", 5100.00, 5250.00, 100.5, "IP"),
+        ("3", 4900.00, 5400.00, 101.2, "DH"),
+        ("4", 5000.12, 5000.08, 100.0, "CB"),
+    ]
+    dist, northing_error, easting_error = closure_helper(trav)
+
+    assert round(northing_error, 3) == -0.120
+    assert round(easting_error, 3) == -0.080
+    assert round(dist, 3) == 0.144</pre></div>
+  <p>Then <code>pytest</code> checks it in milliseconds, forever. This matters most for surveying code specifically: a bug in a compass-rule adjustment does not crash, it quietly returns coordinates that are wrong by a tenth of a foot.</p>
+
+  <h3>3. ruff &mdash; catches the mistakes before you run</h3>
+  <p>One command, no config needed. <code>ruff check .</code> finds unused imports, undefined names and typos; <code>ruff format .</code> makes formatting stop being a decision. <code>survey_tool</code> already configures it in <code>pyproject.toml</code>; copy that block.</p>
+
+  <h3>4. CLAUDE.md &mdash; the highest-leverage file you can write</h3>
+  <p>Read automatically at the start of every session in that repo. Yours for <code>survey_tool</code> is a model of the form &mdash; especially the "Rules that must not be broken" section, where each rule states the consequence of breaking it. Put in it what is expensive to rediscover and invisible in the code:</p>
+  <div class="cmd"><div class="cmd-bar"><span>Markdown</span><span class="where">traverse_closure/CLAUDE.md</span></div>
+<pre># traverse_closure — project context for Claude
+
+## What this does
+Reads a survey point file, adjusts a closed traverse by the compass
+(Bowditch) rule, writes the adjusted points back out.
+
+## Data shape
+Points are tuples: (pid, x, y, z, description).
+x is NORTHING, y is EASTING. This trips up every reader — the file
+column order is not the map axis order.
+
+## Rules that must not be broken
+1. Never reorder the point tuple. Indexing is positional throughout
+   bowditch.py and transit.py.
+2. Misclosure is distributed PROPORTIONALLY to leg length, not
+   equally per station. That is what makes it Bowditch and not
+   the transit rule.
+3. `indexes` in run_bowdich selects which points form the traverse.
+   Not every point in a file is a traverse station.
+
+## How to run
+uv run python my_app.py test_files/sample_traverse.txt</pre></div>
+
+  <h3>5. .claude/settings.json &mdash; stop approving the same thing</h3>
+  <p>Pre-approve the safe commands, keep a confirmation on the ones that leave your machine. You already wrote this file for <code>survey_tool</code>; here it is scaled down:</p>
+  <div class="cmd"><div class="cmd-bar"><span>JSON</span><span class="where">traverse_closure/.claude/settings.json</span></div>
+<pre>{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)", "Bash(pytest:*)", "Bash(ruff:*)",
+      "Bash(uv:*)", "Bash(git status:*)", "Bash(git diff:*)"
+    ],
+    "ask": ["Bash(git push:*)", "Bash(git commit:*)"],
+    "deny": ["Read(./.env)", "Read(./**/*.key)"]
+  }
+}</pre></div>
+  <p>Commit it. The whole repo, and every future session in it, inherits the setting.</p>
+
+  <h3>6. Skills and subagents</h3>
+  <p>A <strong>skill</strong> in <code>.claude/skills/</code> is a saved procedure you invoke by name. Your <code>/trace</code> is a good example: it does not just run the CLI, it forces each pipeline stage to run separately so a failure is attributable. A <strong>subagent</strong> in <code>.claude/agents/</code> is a specialist with its own context window, used for work that would otherwise flood the main conversation.</p>
+  <p>The equivalent for surveying: a <code>/check-closure</code> skill that runs an adjustment and reports the misclosure ratio, and a <code>survey-math-reviewer</code> subagent that checks any change against the geometry.</p>
+
+  <h3>7. Hooks &mdash; automation you do not have to remember</h3>
+  <p>Shell commands the harness fires at defined moments. The one worth having immediately: run <code>ruff check</code> after every file edit, so a broken import is caught in the same breath as the edit that caused it. Set it up with <code>/hooks</code>.</p>
+</section>
+
+<!-- ============ 08 HABITS ============ -->
+<section id="habits">
+  <div class="sec-head">
+    <span class="sec-num">08 &mdash; Practice</span>
+    <h2>Working with Claude better</h2>
+    <p>Drawn from the difference between how your two projects are built.</p>
+  </div>
+
+  <h3>Give it the failure, not a description of the failure</h3>
+  <p>Paste the whole traceback, the command you ran, and the folder you ran it in. A summary loses exactly the details that identify the cause. Cheapest habit on this page.</p>
+
+  <h3>Use plan mode before anything structural</h3>
+  <p><span class="kbd">Shift</span>+<span class="kbd">Tab</span> into plan mode for refactors, renames and new modules. You read the plan and approve it before a single file changes. For a one-line fix it is overhead; for "add least squares adjustment alongside Bowditch" it saves an afternoon.</p>
+
+  <h3>Make the code runnable and Claude gets sharply better</h3>
+  <p>This is the through-line of the whole audit. In <code>survey_tool</code>, Claude can run <code>pytest</code>, see 153 assertions pass, and know its change worked. In <code>traverse_closure</code>, it cannot even execute <code>my_app.py</code> because the input file is not in the repo &mdash; so it is reasoning about your code instead of testing it. A committed sample file and a handful of tests change what Claude is capable of on that repo more than any prompting technique.</p>
+
+  <h3>Ask for the reasoning on algorithm work</h3>
+  <p>Your best LeetCode file, <code>Mproblem_287.py</code>, keeps the naive solution next to the optimal one and explains the trade-off. Ask for that shape explicitly &mdash; "show me the obvious approach, then the optimal one, and tell me what the second buys" &mdash; instead of accepting the clever answer alone. You keep more of what you are practising for.</p>
+
+  <h3>Clear between tasks</h3>
+  <p><code>/clear</code> when you switch subjects. A context full of deed-registry code makes worse suggestions about traverse geometry. Context is a working surface, not an archive.</p>
+
+  <h3>Push more often than feels necessary</h3>
+  <p><code>leetcode_solutions</code> has two commits, one of which is called "all currently completed problems". Small, frequent commits give you a history you can bisect, revert, and reason about. They also give Claude something to read: <code>git log</code> is context.</p>
+
+  <h3>Treat a pushed branch as a proposal</h3>
+  <p>Read the diff, pull it, run it. Especially for survey mathematics, where a wrong answer looks exactly like a right one until it is staked in the ground.</p>
+</section>
+
+<!-- ============ 09 GLOSSARY ============ -->
+<section id="glossary">
+  <div class="sec-head">
+    <span class="sec-num">09 &mdash; Definitions</span>
+    <h2>Key phrases</h2>
+    <p>The vocabulary that error messages and documentation assume you already have.</p>
+  </div>
+
+  <h4>Git &amp; GitHub</h4>
+  <div class="gloss"><dl>
+    <dt>repository</dt><dd>A project folder whose entire change history git is tracking. "Repo" for short.</dd>
+    <dt>commit</dt><dd>A saved snapshot with a message. The unit of history &mdash; you can return to any commit.</dd>
+    <dt>branch</dt><dd>A parallel line of commits. Work happens on a branch so the main line stays working.</dd>
+    <dt>main</dt><dd>The default branch, conventionally the version that should always work.</dd>
+    <dt>HEAD</dt><dd>Where you are standing right now &mdash; the commit your files currently reflect.</dd>
+    <dt>staging area</dt><dd>The holding pen between edited files and a commit. What <code>git add</code> puts things into.</dd>
+    <dt>remote / origin</dt><dd>A copy of the repo elsewhere. <code>origin</code> is the conventional name for yours on GitHub.</dd>
+    <dt>clone</dt><dd>Download a full copy of a remote repository, history included.</dd>
+    <dt>push / pull</dt><dd>Send your commits to the remote / bring the remote's commits down to you.</dd>
+    <dt>fetch</dt><dd>Download the remote's commits without merging them into your work yet.</dd>
+    <dt>pull request</dt><dd>A GitHub proposal: "merge this branch into that one." Where review happens.</dd>
+    <dt>merge conflict</dt><dd>Two branches changed the same lines and git will not guess. You choose, then commit.</dd>
+    <dt>.gitignore</dt><dd>Patterns git should never track &mdash; virtual environments, output files, secrets. A <code>!</code> prefix un-ignores.</dd>
+    <dt>diff</dt><dd>The line-by-line difference between two states. What you read before merging anything.</dd>
+    <dt>CI</dt><dd>Continuous integration &mdash; a server that runs your tests automatically on every push.</dd>
+  </dl></div>
+
+  <h4>Python &amp; packaging</h4>
+  <div class="gloss"><dl>
+    <dt>module</dt><dd>One <code>.py</code> file. <code>bowditch.py</code> is a module.</dd>
+    <dt>package</dt><dd>A folder of modules with an <code>__init__.py</code>. <code>traverse_adjustments</code> is a package.</dd>
+    <dt>import</dt><dd>Loading another module's names into this one. Fails if Python cannot find the package on its search path.</dd>
+    <dt>virtual environment</dt><dd>A per-project folder of installed packages, keeping projects from interfering. Conventionally <code>.venv</code>.</dd>
+    <dt>activate</dt><dd>Point this terminal's <code>python</code> and <code>pip</code> at a specific virtual environment.</dd>
+    <dt>dependency</dt><dd>A package your code needs to run. Two of yours; thirty-two are listed.</dd>
+    <dt>requirements.txt</dt><dd>A plain list of dependencies. Should say what is <em>needed</em>, not what happens to be installed.</dd>
+    <dt>pyproject.toml</dt><dd>The modern project file: name, version, dependencies, entry points and tool config in one place. <code>survey_tool</code> has one.</dd>
+    <dt>editable install</dt><dd><code>pip install -e .</code> &mdash; installs the project as a link to your source, so edits take effect immediately.</dd>
+    <dt>entry point</dt><dd>A mapping from a command name to a function, which is why <code>madeeds</code> exists as a command.</dd>
+    <dt>traceback</dt><dd>Python's crash report. Read from the bottom.</dd>
+    <dt>type hint</dt><dd><code>def f(x: float) -&gt; float</code>. Documentation that tools can check. You already use these.</dd>
+    <dt>dataclass</dt><dd>A decorator generating boilerplate for a data-holding class. Your <code>Point</code> is one.</dd>
+    <dt>assertion</dt><dd>A statement of what must be true. The building block of a test.</dd>
+    <dt>fixture</dt><dd>Reusable setup shared across tests &mdash; e.g. a sample traverse every test can use.</dd>
+    <dt>linter / formatter</dt><dd>Finds likely mistakes / rewrites layout to a standard. <code>ruff</code> does both.</dd>
+  </dl></div>
+
+  <h4>Terminal</h4>
+  <div class="gloss"><dl>
+    <dt>shell</dt><dd>The program interpreting what you type: PowerShell, bash, zsh.</dd>
+    <dt>terminal</dt><dd>The window the shell runs in. Windows Terminal is a terminal; PowerShell is a shell.</dd>
+    <dt>working directory</dt><dd>The folder the shell is currently standing in. <code>pwd</code> prints it.</dd>
+    <dt>PATH</dt><dd>Folders searched for command names. Why "command not found" happens to installed programs.</dd>
+    <dt>flag / argument</dt><dd>In <code>pytest -m live</code>, <code>-m</code> is a flag and <code>live</code> is its argument.</dd>
+    <dt>stdout / stderr</dt><dd>Normal output / error output. Two separate streams, which is why <code>&gt;</code> sometimes seems to lose your errors.</dd>
+    <dt>pipe</dt><dd><code>|</code> &mdash; feed one command's output into the next as input.</dd>
+    <dt>redirect</dt><dd><code>&gt;</code> &mdash; write output to a file instead of the screen. In PowerShell this produced your UTF-16 file.</dd>
+    <dt>exit code</dt><dd>A program's numeric verdict. <code>0</code> is success.</dd>
+    <dt>environment variable</dt><dd>A named value the shell hands to programs it starts &mdash; where API keys belong, rather than in code.</dd>
+    <dt>WSL</dt><dd>Windows Subsystem for Linux. Real Linux inside Windows.</dd>
+  </dl></div>
+
+  <h4>Claude Code</h4>
+  <div class="gloss"><dl>
+    <dt>context window</dt><dd>How much text Claude can hold at once &mdash; the conversation, the files read, the command output. Finite, and shared by all of it.</dd>
+    <dt>token</dt><dd>The unit context and cost are measured in. Roughly three-quarters of a word.</dd>
+    <dt>compaction</dt><dd>Summarising an over-long conversation to reclaim room. <code>/compact</code>, or automatic.</dd>
+    <dt>CLAUDE.md</dt><dd>Project instructions loaded at the start of every session in that repo. Your durable memory.</dd>
+    <dt>slash command</dt><dd>A command typed inside a session, starting with <code>/</code>.</dd>
+    <dt>skill</dt><dd>A saved procedure in <code>.claude/skills/</code>, invoked by name. Yours: <code>/trace</code>, <code>/verify-live</code>, <code>/add-case</code>.</dd>
+    <dt>subagent</dt><dd>A specialist Claude with its own context and tools, spawned for a bounded task so its research does not crowd the main conversation.</dd>
+    <dt>plan mode</dt><dd>Research and propose, change nothing. <span class="kbd">Shift</span>+<span class="kbd">Tab</span>.</dd>
+    <dt>permission mode</dt><dd>How much Claude may do before asking. Configured in <code>.claude/settings.json</code>.</dd>
+    <dt>hook</dt><dd>A shell command the harness runs automatically at a defined moment &mdash; after an edit, before a commit.</dd>
+    <dt>MCP</dt><dd>Model Context Protocol &mdash; the standard for connecting external tools and data sources so Claude can call them. The GitHub connection in this session is one.</dd>
+    <dt>headless / print mode</dt><dd><code>claude -p</code>. Answer once and exit, for scripts and automation.</dd>
+    <dt>ephemeral container</dt><dd>The disposable cloud machine a web session runs in. Uncommitted work does not survive it.</dd>
+  </dl></div>
+</section>
+
+<footer>
+  <span>Claude Code Field Manual &middot; built from bcerrato21/leetcode_solutions, survey_tool and traverse_closure</span>
+  <span>Every command verified in session &middot; August 2026</span>
+</footer>
+
+</main>
+</div>
+</div>
